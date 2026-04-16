@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassGuard — Elite Password Strength Analyzer | Cybersecurity Tool</title>
+  <meta name="description" content="Production-level password strength analyzer with attack simulation, breach detection, smart recommendations, and interactive learning. Privacy-first — your password never leaves your device." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>PassGuard</span>
+        <span class="nav-version">ELITE</span>
+      </div>
+      <div class="nav-links">
+        <a href="#analyzer">Analyzer</a>
+        <a href="#generator">Generator</a>
+        <a href="#learning">Learn</a>
+        <a href="#analytics">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Privacy-First Cybersecurity Tool
+      </div>
+      <h1 id="hero-headline">Analyze Your Password<br/>Security <span class="accent-text">Like a Pro</span></h1>
+      <p class="hero-sub">Real-time strength analysis, breach detection, attack simulation, and smart recommendations — all running locally in your browser.</p>
+      
+      <div class="hero-input-wrap" id="hero-input-section">
+        <div class="input-container">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="password-input" placeholder="Enter your password to analyze..." autocomplete="off" spellcheck="false" />
+          <button id="toggle-visibility" type="button" aria-label="Toggle password visibility">
+            <svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <button id="analyze-btn" class="btn-primary" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Analyze
+        </button>
+      </div>
+
+      <div class="privacy-msg" id="privacy-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        🔒 Your password never leaves your device
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        </div>
+        <p class="empty-state-text">Start typing to analyze your password</p>
+        <p class="empty-state-sub">We'll check strength, patterns, breaches, and more</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYZER RESULTS -->
+  <section id="analyzer" class="section">
+    <div class="section-inner">
+
+      <!-- Gamification Bar -->
+      <div id="gamification-bar" class="card gamification-card hidden-panel">
+        <div class="gamification-inner">
+          <div class="gamification-score-wrap">
+            <div class="gamification-ring" id="gamification-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="8"/>
+                <circle id="gamification-circle" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="gamification-score-text">
+                <span id="gamification-score">0</span>
+                <span class="gamification-max">/100</span>
+              </div>
+            </div>
+          </div>
+          <div class="gamification-info">
+            <div class="gamification-level" id="gamification-level">
+              <span class="level-icon">🔰</span>
+              <span class="level-text">Beginner</span>
+            </div>
+            <p class="gamification-desc" id="gamification-desc">Enter a password to see your security level</p>
+            <div class="gamification-badges" id="gamification-badges"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strength Meter -->
+      <div id="strength-panel" class="card strength-card hidden-panel">
+        <div class="strength-header">
+          <h2>Password Strength</h2>
+          <div id="strength-label" class="strength-badge">Enter a password</div>
+        </div>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill" style="width:0%"></div>
+        </div>
+        <div class="meter-labels">
+          <span>Weak</span><span>Medium</span><span>Strong</span>
+        </div>
+
+        <!-- Detailed Score Breakdown -->
+        <div class="score-breakdown" id="score-breakdown">
+          <h3 class="breakdown-title">Score Breakdown</h3>
+          <div class="breakdown-item">
+            <div class="breakdown-label">
+              <span>Length Score</span>
+              <span id="length-score-val" class="breakdown-val">0/10</span>
+            </div>
+            <div class="breakdown-track"><div id="length-score-fill" class="breakdown-fill" style="width:0%"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-label">
+              <span>Complexity Score</span>
+              <span id="complexity-score-val" class="breakdown-val">0/10</span>
+            </div>
+            <div class="breakdown-track"><div id="complexity-score-fill" class="breakdown-fill" style="width:0%"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-label">
+              <span>Pattern Score</span>
+              <span id="pattern-score-val" class="breakdown-val">0/10</span>
+            </div>
+            <div class="breakdown-track"><div id="pattern-score-fill" class="breakdown-fill" style="width:0%"></div></div>
+          </div>
+          <div class="breakdown-item total">
+            <div class="breakdown-label">
+              <span>Total Score</span>
+              <span id="total-score-val" class="breakdown-val total-val">0/100</span>
+            </div>
+            <div class="breakdown-track total-track"><div id="total-score-fill" class="breakdown-fill total-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <!-- Score Stats -->
+        <div class="score-row">
+          <div class="score-item">
+            <span class="score-number" id="score-value">0</span>
+            <span class="score-label">Score</span>
+          </div>
+          <div class="score-item">
+            <span class="score-number" id="crack-time-value">—</span>
+            <span class="score-label">Crack Time</span>
+          </div>
+          <div class="score-item">
+            <span class="score-number" id="entropy-value">0</span>
+            <span class="score-label">Entropy (bits)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Policy Checker -->
+      <div id="policy-panel" class="card policy-card">
+        <div class="policy-header">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Password Policy Checker
+          </h3>
+          <button id="policy-toggle" class="btn-toggle" type="button" aria-label="Toggle policy settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div id="policy-settings" class="policy-settings collapsed">
+          <div class="policy-option">
+            <label for="policy-min-length">Minimum Length</label>
+            <div class="policy-range-wrap">
+              <input type="range" id="policy-min-length" min="8" max="20" value="8" />
+              <span id="policy-min-length-val" class="policy-range-val">8</span>
+            </div>
+          </div>
+          <div class="policy-option">
+            <label for="policy-require-upper">Require Uppercase</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="policy-require-upper" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="policy-option">
+            <label for="policy-require-numbers">Require Numbers</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="policy-require-numbers" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="policy-option">
+            <label for="policy-require-special">Require Special Characters</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="policy-require-special" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <ul class="rules-list" id="rules-list">
+          <li id="rule-length"><span class="rule-icon">○</span> <span class="rule-text">Minimum 8 characters</span></li>
+          <li id="rule-upper"><span class="rule-icon">○</span> <span class="rule-text">Uppercase letter (A–Z)</span></li>
+          <li id="rule-number"><span class="rule-icon">○</span> <span class="rule-text">Number (0–9)</span></li>
+          <li id="rule-special"><span class="rule-icon">○</span> <span class="rule-text">Special character (!@#$...)</span></li>
+        </ul>
+      </div>
+
+      <!-- Smart Suggestions -->
+      <div id="suggestions-panel" class="card suggestions-card hidden-panel">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Smart Suggestions
+        </h3>
+        <ul id="suggestions-list" class="suggestions-list"></ul>
+      </div>
+
+      <!-- Warnings -->
+      <div id="warnings-panel" class="card warnings-card hidden-panel">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Issues Detected
+        </h3>
+        <ul id="warnings-list" class="warnings-list"></ul>
+      </div>
+
+      <!-- Breach Check -->
+      <div id="breach-panel" class="card breach-card hidden-panel">
+        <div id="breach-content"></div>
+      </div>
+
+      <!-- Attack Mode Selector -->
+      <div id="attack-panel" class="card attack-card hidden-panel">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Attack Simulation
+        </h3>
+        <div class="attack-mode-btns" id="attack-mode-btns">
+          <button class="attack-mode-btn active" data-mode="brute" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            Brute Force
+          </button>
+          <button class="attack-mode-btn" data-mode="dictionary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Dictionary
+          </button>
+          <button class="attack-mode-btn" data-mode="hybrid" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Hybrid
+          </button>
+        </div>
+        <div id="attack-estimates" class="attack-estimates"></div>
+        <div id="terminal" class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">attack_sim.sh</span>
+          </div>
+          <div id="terminal-output" class="terminal-body"></div>
+        </div>
+        <div id="attack-result" class="attack-result"></div>
+      </div>
+
+      <!-- MFA Awareness -->
+      <div id="mfa-panel" class="card mfa-card hidden-panel">
+        <div class="mfa-inner">
+          <div class="mfa-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="mfa-content">
+            <h4>Enable Two-Factor Authentication</h4>
+            <p>Even strong passwords can be compromised. Enable 2FA/MFA for an extra layer of security on all your important accounts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSWORD GENERATOR -->
+  <section id="generator" class="section section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Password Generator</h2>
+      <p class="section-sub">Generate a cryptographically secure password instantly.</p>
+      <div class="card generator-card">
+        <div class="gen-output-wrap">
+          <code id="generated-password" class="gen-output">Click generate to create a password</code>
+          <button id="copy-btn" class="btn-icon" type="button" aria-label="Copy password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <div class="gen-strength-indicator" id="gen-strength-indicator">
+          <div class="gen-strength-dots">
+            <span class="gen-dot"></span><span class="gen-dot"></span><span class="gen-dot"></span><span class="gen-dot"></span><span class="gen-dot"></span>
+          </div>
+          <span id="gen-strength-text" class="gen-strength-text">—</span>
+        </div>
+        <div class="gen-options">
+          <label class="gen-option range-option">
+            <span>Length</span>
+            <input type="range" id="gen-length" min="8" max="64" value="20" />
+            <span id="gen-length-val" class="gen-length-val">20</span>
+          </label>
+          <div class="gen-toggles">
+            <label class="gen-option">
+              <input type="checkbox" id="gen-upper" checked /> Uppercase
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="gen-lower" checked /> Lowercase
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="gen-numbers" checked /> Numbers
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="gen-symbols" checked /> Symbols
+            </label>
+          </div>
+        </div>
+        <button id="generate-btn" class="btn-primary btn-full" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Generate Strong Password
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LEARNING MODE -->
+  <section id="learning" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Interactive Learning Mode</h2>
+      <p class="section-sub">Learn how to build strong passwords step by step.</p>
+      <div class="card learning-card">
+        <div class="learning-steps">
+          <div class="learning-step active" data-step="1">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Start with a weak password</h4>
+              <p>Try typing something simple like "password" or "123456"</p>
+            </div>
+          </div>
+          <div class="learning-step" data-step="2">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Identify weaknesses</h4>
+              <p>See what makes your password vulnerable to attacks</p>
+            </div>
+          </div>
+          <div class="learning-step" data-step="3">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Improve step by step</h4>
+              <p>Add length, mix characters, avoid patterns</p>
+            </div>
+          </div>
+          <div class="learning-step" data-step="4">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Achieve a strong password!</h4>
+              <p>Goal: Score 80+ with no detected patterns</p>
+            </div>
+          </div>
+        </div>
+        <div class="learning-input-wrap">
+          <input type="password" id="learning-input" placeholder="Practice building a strong password..." autocomplete="off" spellcheck="false" />
+          <button id="learning-toggle-vis" class="btn-icon" type="button" aria-label="Toggle visibility">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="learning-feedback" id="learning-feedback">
+          <div class="learning-meter-track">
+            <div id="learning-meter-fill" class="learning-meter-fill" style="width:0%"></div>
+          </div>
+          <div id="learning-tips" class="learning-tips">
+            <p class="learning-tip-placeholder">Type above to get real-time feedback</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Password Security Tips</h2>
+      <p class="section-sub">Learn how to protect your digital identity.</p>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4>Length Matters Most</h4>
+          <p>Every additional character exponentially increases the time to crack. Aim for 16+ characters.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h4>Avoid Common Words</h4>
+          <p>Dictionary attacks try millions of common words &amp; phrases. Never use "password", "admin", or pet names.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h4>Mix Character Types</h4>
+          <p>Combine uppercase, lowercase, numbers, and symbols to maximize entropy and resist brute-force attacks.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Never Reuse Passwords</h4>
+          <p>If one service is breached, all accounts with the same password are compromised. Use a password manager.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS DASHBOARD -->
+  <section id="analytics" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Analytics Dashboard</h2>
+      <p class="section-sub">Session statistics — no passwords are ever stored.</p>
+      <div class="analytics-grid">
+        <div class="card analytics-stat-card">
+          <div class="stat-icon stat-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-total-checks">0</span>
+            <span class="stat-label">Passwords Checked</span>
+          </div>
+        </div>
+        <div class="card analytics-stat-card">
+          <div class="stat-icon stat-icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-avg-score">—</span>
+            <span class="stat-label">Average Strength</span>
+          </div>
+        </div>
+        <div class="card analytics-stat-card">
+          <div class="stat-icon stat-icon-red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-weak-pct">—</span>
+            <span class="stat-label">Weak Passwords</span>
+          </div>
+        </div>
+        <div class="card analytics-stat-card">
+          <div class="stat-icon stat-icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-avg-length">—</span>
+            <span class="stat-label">Avg. Length</span>
+          </div>
+        </div>
+      </div>
+      <div class="card analytics-chart-card">
+        <h3>Strength Distribution</h3>
+        <div class="chart-bars" id="chart-bars">
+          <div class="chart-bar-group">
+            <div class="chart-bar-wrap"><div class="chart-bar chart-bar-weak" id="chart-bar-weak" style="height:0%"></div></div>
+            <span class="chart-bar-label">Weak</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-wrap"><div class="chart-bar chart-bar-medium" id="chart-bar-medium" style="height:0%"></div></div>
+            <span class="chart-bar-label">Medium</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-wrap"><div class="chart-bar chart-bar-strong" id="chart-bar-strong" style="height:0%"></div></div>
+            <span class="chart-bar-label">Strong</span>
+          </div>
+        </div>
+        <p class="chart-note">⚠ Only lengths and scores are stored — never actual passwords</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">About This Tool</h2>
+      <div class="card about-card">
+        <p>PassGuard Elite analyzes password strength using advanced pattern detection, character analysis, entropy calculation, and multi-mode attack simulations. It checks against databases of over 10,000 common passwords, detects leet-speak substitutions, keyboard patterns, and sequential characters.</p>
+        <p>Integration with the Have I Been Pwned API uses k-anonymity — only a 5-character SHA-1 prefix is sent, never your full password. All analysis runs entirely in your browser. No data is ever stored or transmitted to any server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="main-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>PassGuard Elite</span>
+      </div>
+      <p class="footer-copy">Privacy-first password security tool. 🔒 Your password never leaves your device.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
